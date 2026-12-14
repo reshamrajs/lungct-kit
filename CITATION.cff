@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "lungct-kit"
+abstract: "Leakage-safe loaders, preprocessing and patient-grouped splits for lung CT nodule datasets (LUNA16, LUNA25)."
+authors:
+  - family-names: Shivwanshi
+    given-names: "Resham Raj"
+    affiliation: "School of Computer Science, UPES, Dehradun, India"
+repository-code: "https://github.com/reshamrajs/lungct-kit"
+url: "https://reshamrajs.github.io/lungct-kit/"
+keywords:
+  - "ct-scan"
+  - "deep-learning"
+  - "luna16"
+  - "lung-cancer"
+  - "medical-imaging"
+  - "python"
+  - "pytorch"
+  - "luna25"
