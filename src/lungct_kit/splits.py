@@ -3,7 +3,7 @@
 Lung nodule datasets have several nodules (and, in LUNA25, several screening
 rounds) per patient. Splitting by row or by nodule puts the same patient in
 train and test and inflates AUC. In LUNA25 the labels are effectively
-patient-level, so the number of rows per patient alone gives AUC ~0.76.
+patient-level, so the number of rows per patient alone gives AUC ~0.80.
 Always split by patient.
 """
 from __future__ import annotations

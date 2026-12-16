@@ -76,7 +76,7 @@ lungct export luna25 --annotations a.csv --images imgs/ --patch 64 --out patches
 
 - **Patient leakage.** In LUNA25, labels are effectively patient-level (every nodule of a cancer
   patient is malignant), and the number of annotations per patient alone predicts cancer with
-  AUC ≈ 0.76. Row-level or nodule-level splits leak. `group_kfold` splits by patient.
+  AUC ≈ 0.80. Row-level or nodule-level splits leak. `group_kfold` splits by patient.
 - **Coordinate mix-ups.** CSV coordinates are world millimetres `(x, y, z)`; arrays are `[z, y, x]`.
   `world_to_voxel` handles spacing, origin and direction cosines, and is tested against SimpleITK.
 - **Variable slice thickness** (1.25 to 2.5 mm in LUNA25). `resample` makes scans isotropic.

@@ -68,7 +68,7 @@ DATASETS: dict[str, DatasetInfo] = {
         size="2,120 patients, 4,069 scans, 3,762 nodules, 6,163 annotations (9.0% malignant)",
         pitfalls=(
             "Labels are effectively patient-level: every nodule of a cancer patient is malignant.",
-            "Annotation count per patient alone predicts cancer (AUC ~0.76). Always split by PatientID.",
+            "Annotation count per patient alone predicts cancer (AUC ~0.80). Always split by PatientID.",
             "The same nodule appears in up to 3 screening rounds (StudyDate 1999/2000/2001); "
             "report per-round and one-row-per-nodule metrics, not only pooled rows.",
             "Point annotations only: no masks, diameters or radiologist descriptors.",
