@@ -92,8 +92,11 @@ Run `lungct info <dataset>` to see the full list for each dataset.
 
 ## Contributing
 
-Good first issues: a LIDC-IDRI loader (via pylidc), simple 3D augmentations, a LUNA25 nodule-block
-loader, and a docs site. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Good first issues, open for anyone to take: a [LIDC-IDRI loader](https://github.com/reshamrajs/lungct-kit/issues/3),
+[simple 3D augmentations](https://github.com/reshamrajs/lungct-kit/issues/4) and a
+[LUNA25 nodule-block loader](https://github.com/reshamrajs/lungct-kit/issues/5).
+Questions and ideas are welcome in [Discussions](https://github.com/reshamrajs/lungct-kit/discussions).
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Citing the datasets
 
