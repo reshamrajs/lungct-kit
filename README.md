@@ -82,6 +82,14 @@ lungct export luna25 --annotations a.csv --images imgs/ --patch 64 --out patches
 - **Variable slice thickness** (1.25 to 2.5 mm in LUNA25). `resample` makes scans isotropic.
 - **Nodules near the edge of the scan.** `crop_patch` pads with air instead of crashing or shrinking.
 
+## Augmentations
+
+```python
+from lungct_kit import random_flip, random_intensity_shift_scale, random_rotate90_axial
+patch = random_flip(patch, p=0.5, seed=0)
+patch = random_rotate90_axial(random_intensity_shift_scale(patch, seed=0), seed=0)
+```
+
 Run `lungct info <dataset>` to see the full list for each dataset.
 
 ## Conventions
