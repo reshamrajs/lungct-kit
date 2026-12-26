@@ -68,3 +68,65 @@ def crop_patch(
         tuple(slice(a, b) for a, b in zip(src_lo, src_hi, strict=False))
     ]
     return out
+
+
+def _as_rng(seed: int | np.random.Generator | None = None) -> np.random.Generator:
+    if isinstance(seed, np.random.Generator):
+        return seed
+    return np.random.default_rng(seed)
+
+
+def random_flip(
+    patch: np.ndarray,
+    p: float = 0.5,
+    seed: int | np.random.Generator | None = None,
+) -> np.ndarray:
+    """Randomly flip a 3D patch along each axis (z, y, x).
+
+    ``seed`` may be an int or a ``numpy.random.Generator`` for reproducibility.
+    """
+    if not 0.0 <= p <= 1.0:
+        raise ValueError("p must be between 0 and 1")
+    rng = _as_rng(seed)
+    out = np.asarray(patch)
+    for axis in range(out.ndim):
+        if rng.random() < p:
+            out = np.flip(out, axis=axis)
+    return np.array(out, copy=False)
+
+
+def random_rotate90_axial(
+    patch: np.ndarray,
+    seed: int | np.random.Generator | None = None,
+) -> np.ndarray:
+    """Randomly rotate a 3D patch by 0/90/180/270 degrees in the axial (y, x) plane.
+
+    The patch shape is preserved. ``seed`` may be an int or a
+    ``numpy.random.Generator`` for reproducibility.
+    """
+    rng = _as_rng(seed)
+    k = int(rng.integers(0, 4))
+    if k == 0:
+        return np.array(patch, copy=True)
+    return np.rot90(patch, k=k, axes=(1, 2)).copy()
+
+
+def random_intensity_shift_scale(
+    patch: np.ndarray,
+    shift_limit: float = 0.1,
+    scale_limit: float = 0.1,
+    seed: int | np.random.Generator | None = None,
+) -> np.ndarray:
+    """Apply a small random intensity shift and scale.
+
+    Intended for patches after ``window_hu`` (float values in [0, 1]). Output is
+    clipped back to [0, 1] and returned as float32. ``seed`` may be an int or a
+    ``numpy.random.Generator`` for reproducibility.
+    """
+    if shift_limit < 0 or scale_limit < 0:
+        raise ValueError("shift_limit and scale_limit must be non-negative")
+    rng = _as_rng(seed)
+    shift = float(rng.uniform(-shift_limit, shift_limit))
+    scale = float(rng.uniform(1.0 - scale_limit, 1.0 + scale_limit))
+    out = np.asarray(patch, dtype=np.float32) * scale + shift
+    return np.clip(out, 0.0, 1.0, dtype=np.float32)

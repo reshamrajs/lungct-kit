@@ -1,6 +1,14 @@
 """lungct-kit: leakage-safe loaders, preprocessing and splits for public lung CT datasets."""
 from .datasets import Nodule, NoduleDataset, index_images, luna16_subset, read_annotations
-from .preprocess import LUNG_WINDOW, crop_patch, resample, window_hu
+from .preprocess import (
+    LUNG_WINDOW,
+    crop_patch,
+    random_flip,
+    random_intensity_shift_scale,
+    random_rotate90_axial,
+    resample,
+    window_hu,
+)
 from .registry import DATASETS, DatasetInfo, get_info
 from .splits import LeakageError, check_no_leakage, group_kfold
 from .volume import Volume, read_volume, voxel_to_world, world_to_voxel, write_volume
@@ -32,6 +40,9 @@ __all__ = [
     "index_images",
     "load",
     "luna16_subset",
+    "random_flip",
+    "random_intensity_shift_scale",
+    "random_rotate90_axial",
     "read_annotations",
     "read_volume",
     "resample",

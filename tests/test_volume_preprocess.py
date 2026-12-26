@@ -5,6 +5,9 @@ import SimpleITK as sitk
 from lungct_kit import (
     Volume,
     crop_patch,
+    random_flip,
+    random_intensity_shift_scale,
+    random_rotate90_axial,
     read_volume,
     resample,
     voxel_to_world,
@@ -85,3 +88,55 @@ def test_crop_patch_inside_edge_and_outside():
     assert (far == -1024).all()
     with pytest.raises(ValueError):
         crop_patch(arr, (5, 5, 5), 0)
+
+
+def test_random_flip_shape_and_seed():
+    patch = np.arange(4 * 5 * 6, dtype=np.float32).reshape(4, 5, 6)
+    out = random_flip(patch, p=0.7, seed=0)
+    assert out.shape == patch.shape
+
+    same = random_flip(patch, p=0.7, seed=0)
+    np.testing.assert_array_equal(out, same)
+
+    # Generator input is also supported and reproducible when copied.
+    rng = np.random.default_rng(1)
+    out1 = random_flip(patch, p=0.5, seed=rng)
+    rng = np.random.default_rng(1)
+    out2 = random_flip(patch, p=0.5, seed=rng)
+    np.testing.assert_array_equal(out1, out2)
+
+    # p=0 keeps the patch unchanged.
+    np.testing.assert_array_equal(random_flip(patch, p=0.0, seed=0), patch)
+    with pytest.raises(ValueError):
+        random_flip(patch, p=1.5)
+
+
+def test_random_rotate90_axial_shape_and_seed():
+    patch = np.arange(3 * 4 * 4, dtype=np.float32).reshape(3, 4, 4)
+    out = random_rotate90_axial(patch, seed=2)
+    assert out.shape == patch.shape
+
+    same = random_rotate90_axial(patch, seed=2)
+    np.testing.assert_array_equal(out, same)
+
+    # A 90-degree axial rotation moves content in y/x but preserves the z axis.
+    rot1 = random_rotate90_axial(patch, seed=1)  # seed 1 -> k=1 with default Generator
+    assert rot1.shape == patch.shape
+    np.testing.assert_array_equal(rot1[0], np.rot90(patch[0], k=1))
+
+
+def test_random_intensity_shift_scale_shape_and_seed():
+    patch = window_hu(np.linspace(-1000, 400, 64, dtype=np.float32).reshape(4, 4, 4))
+    out = random_intensity_shift_scale(patch, shift_limit=0.05, scale_limit=0.1, seed=3)
+    assert out.shape == patch.shape
+    assert out.dtype == np.float32
+    assert out.min() >= 0.0 and out.max() <= 1.0
+
+    same = random_intensity_shift_scale(patch, shift_limit=0.05, scale_limit=0.1, seed=3)
+    np.testing.assert_allclose(out, same)
+
+    # No-op limits keep values unchanged (up to float32 conversion).
+    unchanged = random_intensity_shift_scale(patch, shift_limit=0.0, scale_limit=0.0, seed=0)
+    np.testing.assert_allclose(unchanged, patch.astype(np.float32))
+    with pytest.raises(ValueError):
+        random_intensity_shift_scale(patch, shift_limit=-0.1)
